@@ -15,8 +15,7 @@ Respond with ONLY valid JSON, no explanation.`
   const content = await openRouterChat({
     apiKey,
     messages: [{ role: 'user', content: prompt }],
-    temperature: 0.1,
-    maxTokens: 512,
+    maxTokens: 1024,
     jsonMode: true,
   })
 

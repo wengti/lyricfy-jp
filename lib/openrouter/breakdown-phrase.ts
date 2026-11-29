@@ -137,7 +137,6 @@ export async function breakdownPhrase(
       ...FEW_SHOT_MESSAGES,
       { role: 'user', content: `Phrase: ${phrase}` },
     ],
-    temperature: 0.1,
     jsonMode: true,
   })
 

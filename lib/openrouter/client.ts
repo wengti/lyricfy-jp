@@ -1,5 +1,5 @@
 const OPENROUTER_BASE = 'https://openrouter.ai/api/v1'
-const MODEL = 'google/gemini-2.5-flash'
+const MODEL = 'anthropic/claude-sonnet-5.5'
 
 interface OpenRouterMessage {
   role: 'user' | 'assistant' | 'system'
@@ -9,7 +9,6 @@ interface OpenRouterMessage {
 interface OpenRouterOptions {
   apiKey: string
   messages: OpenRouterMessage[]
-  temperature?: number
   maxTokens?: number
   jsonMode?: boolean
 }
@@ -22,12 +21,15 @@ const RETRY_DELAYS_MS = [2000, 5000, 10000]
  * Retries automatically on 429 rate-limit responses.
  */
 export async function openRouterChat(options: OpenRouterOptions): Promise<string> {
-  const { apiKey, messages, temperature = 0.3, maxTokens, jsonMode } = options
+  const { apiKey, messages, maxTokens, jsonMode } = options
 
+  // Claude Sonnet 5.5 rejects non-default sampling params (temperature/top_p),
+  // and thinks adaptively by default — keep effort low for these short,
+  // well-specified tasks so latency stays down and thinking doesn't eat max_tokens.
   const body: Record<string, unknown> = {
     model: MODEL,
     messages,
-    temperature,
+    reasoning: { effort: 'low' },
     ...(maxTokens !== undefined && { max_tokens: maxTokens }),
     ...(jsonMode && { response_format: { type: 'json_object' } }),
   }

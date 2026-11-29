@@ -49,7 +49,6 @@ ${lines.map((l, i) => `${i + 1}. ${l}`).join('\n')}`
       { role: 'system', content: 'You output only valid JSON. No prose, no markdown, no explanation.' },
       { role: 'user', content: prompt },
     ],
-    temperature: 0.1,
     maxTokens: 8192,
     jsonMode: true,
   })
